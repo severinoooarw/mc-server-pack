@@ -7,6 +7,7 @@ OUT=os.path.dirname(os.path.abspath(__file__))
 def hx(s): return tuple(int(s[i:i+2],16) for i in(0,2,4))
 def mul(c,f): return tuple(max(0,min(255,round(v*f))) for v in c)
 
+AUFL=1   # Aufloesung: 1 = 64x64, 2 = 128x128 (Flaechen dann doppelt so gross malen)
 class Flaeche:
     def __init__(s,w,h,c): s.w,s.h=w,h; s.p=[[c]*w for _ in range(h)]; s.fix=set()
     def r(s,x,y,w,h,c,fix=False):
@@ -119,29 +120,29 @@ def ort(ec,s,t):   # s,t in 0..1: Ecken liegen auf (u2,v1),(u1,v1),(u1,v2),(u2,v
     p,q,r,o=ec
     return tuple((p[n]*s+q[n]*(1-s))*(1-t)+(o[n]*s+r[n]*(1-s))*t for n in range(3))
 def texel(face):
-    ec,u1,v1,u2,v2=face; W,H=abs(u2-u1),abs(v2-v1); sv=1 if v2>v1 else -1
+    ec,*uv=face; u1,v1,u2,v2=(c*AUFL for c in uv); W,H=abs(u2-u1),abs(v2-v1); sv=1 if v2>v1 else -1
     for j in range(H):
         for i in range(W):
             yield u1+i,(v1+j if sv>0 else v1-1-j),i/W,j/H,1/W,1/H,ec
 TEILE=lambda dx:[('basis',(dx,0,1,15,10,14),0,19),('deckel',(dx,9,1,15,5,14),0,0)]
 HAELFTEN={'left':(0,0),'right':(-15,-1)}            # Weltversatz Kiste / Schloss
 def farbe(k,teil,n,p):
-    X,Y,Z=p; x=int(X+15); z=int(Z-1); y=13-int(Y)
+    X,Y,Z=p; A=AUFL; x=int((X+15)*A); z=int((Z-1)*A); y=14*A-1-int(Y*A)
     if teil=='schloss':
-        r=10-int(Y); c=k['schloss'][max(0,min(3,r))]
+        c=k['schloss'][max(0,min(3,10-int(Y)))]
         return mul(c,.7) if n in('links','rechts','unten') else c
     if n=='oben': return k['innen' if teil=='basis' else 'oben'].p[z][x]
     if n=='unten': return k['unten' if teil=='basis' else 'deckel'].p[z][x]
     if n=='vorn': return k[n].p[y][x]
-    if n=='hinten': return k[n].p[y][29-x]
-    return k[n].p[y][z if n=='links' else 13-z]
+    if n=='hinten': return k[n].p[y][30*A-1-x]
+    return k[n].p[y][z if n=='links' else 14*A-1-z]
 def boxen(h):
     dx,lx=HAELFTEN[h]
     return TEILE(dx)+[('schloss',(lx,7,15,1,4,1),0,0)]
 def bauen(k):
     t={}
     for h in HAELFTEN:
-        im=Image.new('RGBA',(64,64),(0,0,0,0))
+        im=Image.new('RGBA',(64*AUFL,64*AUFL),(0,0,0,0))
         for teil,box,u,v in boxen(h):
             for n,fc in seiten(box,u,v).items():
                 if teil!='schloss' and n==('links' if h=='left' else 'rechts'): continue   # Trennfläche, unsichtbar
