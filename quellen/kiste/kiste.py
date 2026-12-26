@@ -163,7 +163,7 @@ def render(t,W,H,yaw,pitch,offen=0,zoom=1,bg=(120,128,138)):
             a=radians(offen); Y,Z=y-9,z-1; y=9+Y*cos(a)+Z*sin(a); z=1+Z*cos(a)-Y*sin(a)
         y-=mitte; z-=8; x,z=x*cy-z*sy,x*sy+z*cy; y,z=y*cp-z*sp,y*sp+z*cp
         f=W*S*zoom*1.55/(70-z); return W*S/2+x*f, H*S/2-y*f
-    folge=['deckel','schloss','basis'] if offen else ['basis','deckel','schloss']
+    folge=['deckel','schloss','basis'] if offen else ['basis','deckel','schloss'] if pitch>=0 else ['deckel','basis','schloss']
     for teil in folge:
         for h in(('right','left') if yaw>0 else ('left','right')):
             for tl,box,u,v in boxen(h):
