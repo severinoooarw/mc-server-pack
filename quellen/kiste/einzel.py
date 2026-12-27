@@ -7,8 +7,8 @@ def einzel():
     for n in('vorn','hinten'):
         f=k[n]=Flaeche(14,14,G); seite(f)
         if n=='vorn': verschluss(f,3); verschluss(f,10); schatten(f,6)
-        else: scharnier(f,2); scharnier(f,8)
-        for x in(1,11) if n=='vorn' else():
+        else: scharnier(f,2); scharnier(f,9)
+        for x in(1,11):
             f.r(x,7,2,5,METALL)
             for y in(8,10): f.r(x,y,2,1,TIEF)
         tupfen(f,((0,13),(7,13),(13,8),(11,0),(3,0))); tupfen(f,((6,2),(7,2),(12,2),(5,11),(6,11),(9,9)),mul(G,.78))

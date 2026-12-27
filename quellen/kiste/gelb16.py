@@ -13,16 +13,11 @@ def seite(f):
     w=f.w; lack(f,0,0,w,4); f.r(0,4,w,1,TIEF); lack(f,0,5,w,9); f.r(0,5,w,1,mul(G,.86))
 def verschluss(f,x,w=1): f.r(x,3,w,1,HELLM); f.r(x,4,w,2,METALL); f.r(x,6,w,1,HELLM)
 def schatten(f,x): f.r(x,7,2,1,mul(G,.62)); f.r(x+2,4,1,3,mul(G,.7)); f.r(x+2,4,1,1,TIEF)   # unter dem 3D-Schloss
-def scharnier(f,x):                                    # 4 breit: Platten oben und unten, Rolle auf der Fuge
-    for y in(1,6): f.r(x,y,4,2,METALL); f.r(x,y,1,1,HELLM); f.r(x+3,y,1,1,HELLM)
-    f.r(x,3,4,1,mul(HELLM,1.15)); f.r(x,4,4,1,HELLM); f.r(x,5,4,1,mul(HELLM,.7))
-    for i in(1,3): f.r(x+i,3,1,3,mul(METALL,.8))
-def falle(k):                                          # Trapped Chest: rote Fuge rundum, rote Ecken am Deckel
-    for n in('vorn','hinten','links','rechts'):
-        z=k[n].p[4]; z[:]=[ROT if c==TIEF else c for c in z]
-    o=k['oben']; W=o.w
-    for x in(0,W-3):
-        for y in(0,12): o.r(x,y,3,2,ROT); o.r(x+1,y,1,1,mul(ROT,1.35))
+def scharnier(f,x):                                    # klein: 3 breit, Rolle auf der Fuge
+    f.r(x,3,3,1,METALL); f.r(x,4,3,1,HELLM); f.r(x+1,4,1,1,mul(HELLM,1.2)); f.r(x,5,3,1,METALL)
+def falle(k):                                          # Trapped Chest: nur die Fuge direkt neben dem Schloss ist rot
+    z=k['vorn'].p[4]; m=len(z)//2
+    for x in(m-3,m-2,m+1,m+2): z[x]=ROT
     return k
 def gitter(f,x,y,w): f.r(x,y,w,3,TIEF); f.r(x,y+1,w,1,mul(METALL,1.25))
 def tupfen(f,punkte,c=BRAUN):
@@ -46,12 +41,11 @@ def gelb():
     for n in('vorn','hinten'):
         f=k[n]; seite(f)
         for x in(4,25): f.r(x,6,1,7,mul(G,.7))
-        (schatten(f,14),verschluss(f,7),verschluss(f,22)) if n=='vorn' else [scharnier(f,x) for x in(6,20)]
+        (schatten(f,14),verschluss(f,7),verschluss(f,22)) if n=='vorn' else [scharnier(f,x) for x in(6,21)]
         for x in(1,27):
             f.r(x,7,2,5,METALL)
             for y in(8,10): f.r(x,y,2,1,TIEF)
-        if n=='vorn': gitter(f,9,8,4); f.r(17,8,3,3,METALL); f.r(18,9,1,1,ROT)
-        else: gitter(f,13,8,4)
+        gitter(f,9,8,4); f.r(17,8,3,3,METALL); f.r(18,9,1,1,ROT)
         tupfen(f,((0,13),(6,13),(15,13),(16,13),(29,8),(10,0),(24,0),(24,13)))
         tupfen(f,((11,2),(12,2),(25,1),(6,11),(22,11),(23,11),(14,11)),mul(G,.78))
     f=k['oben']; lack(f,0,0,30,14)
