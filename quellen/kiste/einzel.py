@@ -8,7 +8,6 @@ def einzel():
         f=k[n]=Flaeche(14,14,G); seite(f)
         if n=='vorn': verschluss(f,3); verschluss(f,10); schatten(f,6)
         else: scharnier(f,2); scharnier(f,9)
-        gitter(f,5,9,4)                                # Griff wie an den Schmalseiten
         tupfen(f,((0,13),(7,13),(13,8),(11,0),(3,0))); tupfen(f,((6,2),(7,2),(12,2),(2,10),(3,10),(11,11)),mul(G,.78))
     f=k['oben']=Flaeche(14,14,G); lack(f,0,0,14,14)
     f.r(3,2,8,1,mul(G,.76)); f.r(3,11,8,1,mul(G,.76))
@@ -24,6 +23,10 @@ def einzel():
     k['deckel']=Flaeche(14,14,TIEF); k['deckel'].panel(1,1,12,12,hx('3d3022'),.8,1.2)
     k['innen']=Flaeche(14,14,TIEF); k['innen'].r(1,1,12,12,(8,9,12))
     return k
+def falle1(k):                                         # Trapped Chest: kleine Signallampe vorne in der Mitte
+    f=k['vorn']; f.r(6,8,2,4,METALL); f.r(5,9,4,2,METALL)
+    f.r(6,9,2,2,hx('b8321f')); f.r(6,9,1,1,hx('dd6a4c')); f.r(7,10,1,1,hx('8a2418'))
+    return k
 def farbe1(k,teil,n,p):
     X,Y,Z=p; x=int(X+7); z=int(Z-1); y=13-int(Y)
     if teil=='schloss': return kiste.farbe(k,teil,n,p)
@@ -38,7 +41,7 @@ def bauen1(k):
     return im
 if __name__=='__main__':
     BG=(52,41,28); ges=Image.new('RGB',(1500,1000),BG); alt=kiste.boxen
-    for r,(art,k) in enumerate((('normal',einzel()),('trapped',falle(einzel())))):
+    for r,(art,k) in enumerate((('normal',einzel()),('trapped',falle1(einzel())))):
         t=bauen1(k); t.save(f'{OUT}/gelb16/{art}.png'); y=500*r
         d={h:Image.open(f'{OUT}/gelb16/{art}_{h}.png') for h in('left','right')}; kiste.boxen=alt
         ges.paste(render(d,560,300,-28,26,0,.8,BG),(0,y)); kiste.boxen=lambda h:alt(h)[:2]
