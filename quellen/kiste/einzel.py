@@ -6,12 +6,12 @@ def einzel():
     k=gelb()                                           # Schmalseiten und Schloss wie bei der Doppelkiste
     for n in('vorn','hinten'):
         f=k[n]=Flaeche(14,14,G); seite(f)
-        verschluss(f,3); verschluss(f,10)
-        if n=='vorn': schatten(f,6)
-        for x in(1,11):
+        if n=='vorn': verschluss(f,3); verschluss(f,10); schatten(f,6)
+        else: scharnier(f,2); scharnier(f,8)
+        for x in(1,11) if n=='vorn' else():
             f.r(x,7,2,5,METALL)
             for y in(8,10): f.r(x,y,2,1,TIEF)
-        tupfen(f,((0,13),(7,13),(13,8),(11,0),(3,0))); tupfen(f,((2,2),(3,2),(12,2),(5,11),(6,11),(9,9)),mul(G,.78))
+        tupfen(f,((0,13),(7,13),(13,8),(11,0),(3,0))); tupfen(f,((6,2),(7,2),(12,2),(5,11),(6,11),(9,9)),mul(G,.78))
     f=k['oben']=Flaeche(14,14,G); lack(f,0,0,14,14)
     f.r(3,2,8,1,mul(G,.76)); f.r(3,11,8,1,mul(G,.76))
     for x in(0,11):
@@ -39,13 +39,16 @@ def bauen1(k):
             for px,py,s,q,ds,dq,ec in texel(fc): im.putpixel((px,py),farbe1(k,teil,n,ort(ec,s+ds/2,q+dq/2))+(255,))
     return im
 if __name__=='__main__':
-    t=bauen1(einzel()); t.save(f'{OUT}/gelb16/normal.png')
-    BG=(52,41,28); ges=Image.new('RGB',(1500,1000),BG)
-    d={h:Image.open(f'{OUT}/gelb16/normal_{h}.png') for h in('left','right')}
-    ges.paste(render(d,800,500,-28,26,0,.8,BG),(0,0))
-    kiste.boxen=lambda h:BOX if h=='left' else []; e={'left':t}
-    ges.paste(render(e,700,500,-28,26,0,.92,BG),(800,0))
-    ges.paste(render(e,600,500,-24,32,75,.85,BG),(0,500)); ges.paste(render(e,500,500,-40,-35,0,1.1,BG),(600,500))
-    slot=Image.new('RGB',(18,18),(139,139,139)).resize((288,288)); ic=render(e,64,64,-45,30,0,1.75,(139,139,139))
-    slot.paste(ic.resize((256,256),0),(16,16)); ges.paste(slot,(1150,600))
-    ges.save(f'{OUT}/gelb16/einzelkiste_vorschau.png')
+    BG=(52,41,28); ges=Image.new('RGB',(1500,1000),BG); alt=kiste.boxen
+    for r,(art,k) in enumerate((('normal',einzel()),('trapped',falle(einzel())))):
+        t=bauen1(k); t.save(f'{OUT}/gelb16/{art}.png'); y=500*r
+        d={h:Image.open(f'{OUT}/gelb16/{art}_{h}.png') for h in('left','right')}; kiste.boxen=alt
+        ges.paste(render(d,560,300,-28,26,0,.8,BG),(0,y)); kiste.boxen=lambda h:alt(h)[:2]
+        ges.paste(render(d,560,200,180-28,20,0,.6,BG),(0,y+300))
+        kiste.boxen=lambda h:BOX if h=='left' else []; e={'left':t}
+        ges.paste(render(e,340,300,-28,26,0,1.1,BG),(560,y)); kiste.boxen=lambda h:BOX[:2] if h=='left' else []
+        ges.paste(render(e,340,200,180-28,20,0,.9,BG),(560,y+300))
+        kiste.boxen=lambda h:BOX if h=='left' else []
+        slot=Image.new('RGB',(18,18),(139,139,139)).resize((432,432)); ic=render(e,64,64,-45,30,0,1.75,(139,139,139))
+        slot.paste(ic.resize((384,384),0),(24,24)); ges.paste(slot,(1000,y+34))
+    ges.save(f'{OUT}/gelb16/trapped_vorschau.png')
