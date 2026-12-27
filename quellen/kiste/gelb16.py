@@ -15,9 +15,15 @@ def verschluss(f,x,w=1): f.r(x,3,w,1,HELLM); f.r(x,4,w,2,METALL); f.r(x,6,w,1,HE
 def schatten(f,x): f.r(x,7,2,1,mul(G,.62)); f.r(x+2,4,1,3,mul(G,.7)); f.r(x+2,4,1,1,TIEF)   # unter dem 3D-Schloss
 def scharnier(f,x):                                    # klein: 3 breit, Rolle auf der Fuge
     f.r(x,3,3,1,METALL); f.r(x,4,3,1,HELLM); f.r(x+1,4,1,1,mul(HELLM,1.2)); f.r(x,5,3,1,METALL)
-def falle(k):                                          # Trapped Chest: nur die Fuge direkt neben dem Schloss ist rot
-    z=k['vorn'].p[4]; m=len(z)//2
-    for x in(m-3,m-2,m+1,m+2): z[x]=ROT
+def falle(k):                                          # Trapped Chest: Signallampe an der Deckelecke vorne links
+    A,B,C,D=hx('ffd9a0'),hx('ff6a3a'),hx('d92a1c'),hx('8e1a14')
+    def male(f,x,y,z):
+        for j,r in enumerate(z):
+            for i,c in enumerate(r): f.r(x+i,y+j,1,1,c)
+    M=METALL
+    male(k['vorn'],0,0,((B,A,C),(C,B,D),(M,M,M)))
+    male(k['links'],11,0,((D,C,B),(D,C,C),(M,M,M)))
+    male(k['oben'],0,10,((M,M,M,M),(C,B,C,M),(B,A,B,M),(C,B,C,M)))
     return k
 def gitter(f,x,y,w): f.r(x,y,w,3,TIEF); f.r(x,y+1,w,1,mul(METALL,1.25))
 def tupfen(f,punkte,c=BRAUN):
