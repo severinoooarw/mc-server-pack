@@ -35,7 +35,7 @@ def gelb():
     for n in('vorn','hinten'):
         f=k[n]; seite(f)
         for x in(4,25): f.r(x,6,1,7,mul(G,.7))
-        schatten(f,14) if n=='vorn' else [verschluss(f,x,2) for x in(7,21)]
+        (schatten(f,14),verschluss(f,7),verschluss(f,22)) if n=='vorn' else [verschluss(f,x,2) for x in(7,21)]
         for x in(1,27):
             f.r(x,7,2,5,METALL)
             for y in(8,10): f.r(x,y,2,1,TIEF)

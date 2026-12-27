@@ -6,7 +6,8 @@ def einzel():
     k=gelb()                                           # Schmalseiten und Schloss wie bei der Doppelkiste
     for n in('vorn','hinten'):
         f=k[n]=Flaeche(14,14,G); seite(f)
-        schatten(f,6) if n=='vorn' else [verschluss(f,x) for x in(3,10)]
+        verschluss(f,3); verschluss(f,10)
+        if n=='vorn': schatten(f,6)
         for x in(1,11):
             f.r(x,7,2,5,METALL)
             for y in(8,10): f.r(x,y,2,1,TIEF)
