@@ -6,7 +6,7 @@ def einzel():
     k=gelb()                                           # Schmalseiten und Schloss wie bei der Doppelkiste
     for n in('vorn','hinten'):
         f=k[n]=Flaeche(14,14,G); seite(f)
-        riegel(f,5) if n=='vorn' else [verschluss(f,x) for x in(3,10)]
+        schatten(f,6) if n=='vorn' else [verschluss(f,x) for x in(3,10)]
         for x in(1,11):
             f.r(x,7,2,5,METALL)
             for y in(8,10): f.r(x,y,2,1,TIEF)
@@ -38,7 +38,7 @@ def bauen1(k):
             for px,py,s,q,ds,dq,ec in texel(fc): im.putpixel((px,py),farbe1(k,teil,n,ort(ec,s+ds/2,q+dq/2))+(255,))
     return im
 if __name__=='__main__':
-    t=ohne_schloss(bauen1(einzel())); t.save(f'{OUT}/gelb16/normal.png')
+    t=bauen1(einzel()); t.save(f'{OUT}/gelb16/normal.png')
     BG=(52,41,28); ges=Image.new('RGB',(1500,1000),BG)
     d={h:Image.open(f'{OUT}/gelb16/normal_{h}.png') for h in('left','right')}
     ges.paste(render(d,800,500,-28,26,0,.8,BG),(0,0))

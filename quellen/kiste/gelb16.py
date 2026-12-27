@@ -12,12 +12,7 @@ def lack(f,x,y,w,h):                                   # Lackplatte: Verlauf, Fa
 def seite(f):
     w=f.w; lack(f,0,0,w,4); f.r(0,4,w,1,TIEF); lack(f,0,5,w,9); f.r(0,5,w,1,mul(G,.86))
 def verschluss(f,x,w=1): f.r(x,3,w,1,HELLM); f.r(x,4,w,2,METALL); f.r(x,6,w,1,HELLM)
-def riegel(f,x):                                       # grosser Spannverschluss, 4 breit, Schatten rechts und unten
-    f.r(x+4,2,1,6,mul(G,.62)); f.r(x,8,5,1,mul(G,.62)); f.r(x+4,4,1,1,TIEF)
-    f.r(x,1,4,3,METALL); f.r(x,1,4,1,mul(HELLM,1.15)); f.r(x,2,1,2,HELLM)      # Halter am Deckel
-    f.r(x,4,4,1,TIEF); f.r(x+1,3,2,2,mul(HELLM,1.1))                           # Buegel ueber der Fuge
-    f.r(x,5,4,3,METALL); f.r(x,5,4,1,HELLM); f.r(x,6,1,1,HELLM); f.r(x+1,6,2,1,mul(HELLM,1.25)); f.r(x,7,4,1,mul(METALL,.7))   # Hebel
-def ohne_schloss(im): im.paste((0,0,0,0),(0,0,6,5)); return im   # Schloss des Spiels durchsichtig
+def schatten(f,x): f.r(x,7,2,1,mul(G,.62)); f.r(x+2,4,1,3,mul(G,.7)); f.r(x+2,4,1,1,TIEF)   # unter dem 3D-Schloss
 def gitter(f,x,y,w): f.r(x,y,w,3,TIEF); f.r(x,y+1,w,1,mul(METALL,1.25))
 def tupfen(f,punkte,c=BRAUN):
     for x,y in punkte: f.r(x,y,1,1,c)
@@ -40,7 +35,7 @@ def gelb():
     for n in('vorn','hinten'):
         f=k[n]; seite(f)
         for x in(4,25): f.r(x,6,1,7,mul(G,.7))
-        [riegel(f,x) for x in(6,20)] if n=='vorn' else [verschluss(f,x,2) for x in(7,21)]
+        schatten(f,14) if n=='vorn' else [verschluss(f,x,2) for x in(7,21)]
         for x in(1,27):
             f.r(x,7,2,5,METALL)
             for y in(8,10): f.r(x,y,2,1,TIEF)
@@ -57,8 +52,8 @@ def gelb():
             for y in(5,8): f.r(x+a,y,1,1,mul(G,.85))
     f.r(12,4,6,1,ROT); f.r(12,6,6,2,HELLM); f.r(12,9,6,1,ROT)
     tupfen(f,((4,0),(18,0),(12,13),(29,6),(0,8))); tupfen(f,((3,5),(26,8),(11,10),(18,3),(19,3)),mul(G,.78))
-    k['unten']=boden(); k['schloss']=[HELLM,METALL,ROT,METALL]
+    k['unten']=boden(); k['schloss']=[mul(HELLM,1.15),HELLM,METALL,HELLM]
     return k
 if __name__=='__main__':
-    t={h:ohne_schloss(i) for h,i in bauen(gelb()).items()}; os.makedirs(f'{OUT}/gelb16',exist_ok=True)
+    t={h:i for h,i in bauen(gelb()).items()}; os.makedirs(f'{OUT}/gelb16',exist_ok=True)
     for h in t: t[h].save(f'{OUT}/gelb16/normal_{h}.png')
