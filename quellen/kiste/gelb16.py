@@ -16,14 +16,10 @@ def schatten(f,x): f.r(x,7,2,1,mul(G,.62)); f.r(x+2,4,1,3,mul(G,.7)); f.r(x+2,4,
 def scharnier(f,x):                                    # klein: 3 breit, Rolle auf der Fuge
     f.r(x,3,3,1,METALL); f.r(x,4,3,1,HELLM); f.r(x+1,4,1,1,mul(HELLM,1.2)); f.r(x,5,3,1,METALL)
 def falle(k):                                          # Trapped Chest: Signallampe an der Deckelecke vorne links
-    A,B,C,D=hx('ffd9a0'),hx('ff6a3a'),hx('d92a1c'),hx('8e1a14')
-    def male(f,x,y,z):
-        for j,r in enumerate(z):
-            for i,c in enumerate(r): f.r(x+i,y+j,1,1,c)
-    M=METALL
-    male(k['vorn'],0,0,((B,A,C),(C,B,D),(M,M,M)))
-    male(k['links'],11,0,((D,C,B),(D,C,C),(M,M,M)))
-    male(k['oben'],0,10,((M,M,M,M),(C,B,C,M),(B,A,B,M),(C,B,C,M)))
+    A,B,C=hx('dd6a4c'),hx('b8321f'),hx('8a2418')       # klein und matt, sitzt auf dem Eckbeschlag
+    for f,x,y,z in((k['vorn'],0,0,((A,B),(METALL,METALL))),(k['links'],12,0,((C,B),(METALL,METALL))),(k['oben'],0,12,((C,B),(B,A)))):
+        for b,r in enumerate(z):
+            for a,c in enumerate(r): f.r(x+a,y+b,1,1,c)
     return k
 def gitter(f,x,y,w): f.r(x,y,w,3,TIEF); f.r(x,y+1,w,1,mul(METALL,1.25))
 def tupfen(f,punkte,c=BRAUN):
@@ -46,14 +42,14 @@ def gelb():
         tupfen(f,((0,13),(8,13),(13,9),(5,0))); tupfen(f,((2,11),(3,11),(11,8)),mul(G,.78))
     for n in('vorn','hinten'):
         f=k[n]; seite(f)
-        for x in(4,25): f.r(x,6,1,7,mul(G,.7))
         (schatten(f,14),verschluss(f,7),verschluss(f,22)) if n=='vorn' else [scharnier(f,x) for x in(6,21)]
-        for x in(1,27):
-            f.r(x,7,2,5,METALL)
-            for y in(8,10): f.r(x,y,2,1,TIEF)
-        gitter(f,9,8,4); f.r(17,8,3,3,METALL); f.r(18,9,1,1,ROT)
+        gitter(f,3,8,4); gitter(f,23,8,4)              # Griffe wie an den Schmalseiten
+        if n=='vorn':                                  # Mitte: Frachtschild und Schaltfeld, hinten frei
+            S=hx('c4b68f'); f.r(11,8,5,3,S); f.r(11,10,5,1,mul(S,.8))
+            f.r(12,9,3,1,mul(S,.5))
+            f.r(17,8,3,3,METALL); f.r(18,9,1,1,ROT)
         tupfen(f,((0,13),(6,13),(15,13),(16,13),(29,8),(10,0),(24,0),(24,13)))
-        tupfen(f,((11,2),(12,2),(25,1),(6,11),(22,11),(23,11),(14,11)),mul(G,.78))
+        tupfen(f,((11,2),(12,2),(25,1),(8,11),(21,7),(22,12),(14,12)),mul(G,.78))
     f=k['oben']; lack(f,0,0,30,14)
     f.r(3,2,24,1,mul(G,.76)); f.r(3,11,24,1,mul(G,.76))
     for x in(0,27):
