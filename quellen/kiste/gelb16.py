@@ -15,12 +15,6 @@ def verschluss(f,x,w=1): f.r(x,3,w,1,HELLM); f.r(x,4,w,2,METALL); f.r(x,6,w,1,HE
 def schatten(f,x): f.r(x,7,2,1,mul(G,.62)); f.r(x+2,4,1,3,mul(G,.7)); f.r(x+2,4,1,1,TIEF)   # unter dem 3D-Schloss
 def scharnier(f,x):                                    # klein: 3 breit, Rolle auf der Fuge
     f.r(x,3,3,1,METALL); f.r(x,4,3,1,HELLM); f.r(x+1,4,1,1,mul(HELLM,1.2)); f.r(x,5,3,1,METALL)
-def falle(k):                                          # Trapped Chest: Signallampe an der Deckelecke vorne links
-    A,B,C=hx('dd6a4c'),hx('b8321f'),hx('8a2418')       # klein und matt, sitzt auf dem Eckbeschlag
-    for f,x,y,z in((k['vorn'],0,0,((A,B),(METALL,METALL))),(k['links'],12,0,((C,B),(METALL,METALL))),(k['oben'],0,12,((C,B),(B,A)))):
-        for b,r in enumerate(z):
-            for a,c in enumerate(r): f.r(x+a,y+b,1,1,c)
-    return k
 def gitter(f,x,y,w): f.r(x,y,w,3,TIEF); f.r(x,y+1,w,1,mul(METALL,1.25))
 def tupfen(f,punkte,c=BRAUN):
     for x,y in punkte: f.r(x,y,1,1,c)
@@ -64,5 +58,5 @@ def gelb():
     return k
 if __name__=='__main__':
     os.makedirs(f'{OUT}/gelb16',exist_ok=True)
-    for art,k in(('normal',gelb()),('trapped',falle(gelb()))):
-        for h,i in bauen(k).items(): i.save(f'{OUT}/gelb16/{art}_{h}.png')
+    for h,i in bauen(gelb()).items():                  # Trapped Chest sieht gleich aus
+        for art in('normal','trapped'): i.save(f'{OUT}/gelb16/{art}_{h}.png')
